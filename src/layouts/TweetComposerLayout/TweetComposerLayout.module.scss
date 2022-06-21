@@ -1,0 +1,27 @@
+$device-max-width: 476px;
+
+.main {
+    max-width: $device-max-width;
+    min-height: calc(100vh);
+    position: relative;
+}
+
+.header {
+    background-color: blue;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: $device-max-width;
+}
+
+.contentWrapper {
+
+}
+
+.footer {
+    background-color: red;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: $device-max-width;
+}

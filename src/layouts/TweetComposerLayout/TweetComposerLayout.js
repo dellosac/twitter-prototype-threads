@@ -1,10 +1,9 @@
+import { MockiOSHeader } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 
 const TweetComposerLayout = () => {
     return (<main className={styles.main}>
-        <header className={styles.header}>
-            header content
-        </header>
+        <MockiOSHeader />
         <article className={styles.contentWrapper}>
             <p>tweet composer</p>
             <p>tweet composer</p>

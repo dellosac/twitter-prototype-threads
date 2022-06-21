@@ -3,7 +3,6 @@ $device-max-width: 476px;
 .main {
     max-width: $device-max-width;
     min-height: calc(100vh);
-    position: relative;
 }
 
 .header {

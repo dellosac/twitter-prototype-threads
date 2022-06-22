@@ -1,4 +1,4 @@
-import { MockiOSHeader } from "../../components";
+import { MockiOSHeader, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 
 const TweetComposerLayout = () => {
@@ -50,9 +50,7 @@ const TweetComposerLayout = () => {
             <p>tweet composer</p>
 
         </article>
-        <footer className={styles.footer}>
-            Compose Toolbar
-        </footer>
+        <MockiOSFooter />
     </main>)
 }
 

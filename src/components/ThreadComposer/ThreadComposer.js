@@ -104,7 +104,7 @@ const ThreadComposer = ({
   };
 
   return (
-    <form className={styles.contentWrapper} onSubmit={handleSubmit}>
+    <form className={styles.threadComposer} onSubmit={handleSubmit}>
       {tweetThread.map((tweetText, index) => {
         return (
           <TweetComposer

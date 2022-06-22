@@ -1,0 +1,52 @@
+.contentWrapper {
+  padding: 44px 16px 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: auto;
+}
+
+.tweetComposer {
+  display: flex;
+  align-items: flex-start;
+  opacity: 0.6;
+  transition: opacity 200ms ease-in-out;
+
+  &.isActive {
+    opacity: 1;
+  }
+
+  .tweetAvatarWrapper {
+    background-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) calc(50% - 1px),
+      rgba(192, 192, 192, 1) calc(50%),
+      rgba(0, 0, 0, 0) calc(50% + 1px)
+    );
+    background-repeat: none;
+  
+    &.hasCharacters {
+      background-color: red;
+    }
+  
+    &.lastTweet {
+      background: none;
+    }
+  }
+
+  .tweetInput {
+    padding: 0 0 16px;
+    margin-left: 16px;
+    border: none;
+    width: calc(100% - 62px);
+    resize: vertical;
+    height: auto;
+  
+    &:focus {
+      outline: none !important;
+    }
+  }
+  
+}
+

@@ -2,11 +2,12 @@ import StaticItem from "./StaticItem";
 import TestOptionsList from "./TestOptionsList";
 import Transition from "./Transition";
 import MockiOSHeader from "./MockiOSHeader";
-
+import ThreadComposer from "./ThreadComposer";
 
 export {
   StaticItem,
   TestOptionsList,
   Transition,
-  MockiOSHeader
+  MockiOSHeader,
+  ThreadComposer
 };

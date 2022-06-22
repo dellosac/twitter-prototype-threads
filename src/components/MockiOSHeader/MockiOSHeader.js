@@ -1,6 +1,6 @@
 import styles from "./MockiOSHeader.module.scss";
 
-const MockiOSHeader = () => {
+const MockiOSHeader = (props) => {
   return (
     <header className={styles.header}>
       <div className={styles.headerSections}>
@@ -8,7 +8,9 @@ const MockiOSHeader = () => {
       </div>
       <div className={styles.headerSections}>
         <a className={styles.draftsBtn}>Drafts</a>
-        <button className={styles.tweetBtn}>Tweet</button>
+        <button className={styles.tweetBtn}>
+          { props.props === true ? "Tweet all" : "Tweet" }
+        </button>
       </div>
     </header>
   );

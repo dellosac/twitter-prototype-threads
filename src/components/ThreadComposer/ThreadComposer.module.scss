@@ -4,10 +4,14 @@
 
 .avatar {
   width: 40px;
-  height: auto;
+  height: 40px;
   border: 4px solid #ffffff;
   border-radius: 50%;
   transform: scale(1);
+
+  &.isThread {
+    transform: scale(.8);
+  }
 }
 
 .tweetComposer {
@@ -39,11 +43,6 @@
 
     &:not(.lastTweet) {
         align-self: stretch;
-    }
-
-    &.isThread {
-      transform: scale(.8);
-      margin-top: -4px;
     }
   }
 

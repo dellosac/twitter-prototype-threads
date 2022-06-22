@@ -53,7 +53,7 @@ const TweetComposer = ({
   }
 
   if (threadIndex > 0) {
-    tweetWrapperClasses.push(styles.isThread);
+    [styles.avatar].push(styles.isThread);
   }
 
   let rootClasses = [styles.tweetComposer];

@@ -76,7 +76,7 @@ const TweetComposer = ({
     >
       <div className={tweetWrapperClasses.join(" ")}>
         <StaticItem
-          className={styles.avatar}
+          className={threadIndex > 0 ? styles.avatarThreaded : styles.avatar }
           src={"./images/thread-composer/UserAvatar"}
         />
       </div>

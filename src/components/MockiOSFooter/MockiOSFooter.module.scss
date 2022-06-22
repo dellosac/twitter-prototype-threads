@@ -1,11 +1,16 @@
-$device-max-width: 476px;
+:root {
+  --footer-top-position: calc(var(--window-inner-height) - 89px)
+}
 
 .footer {
   background-color: #ffffff;
+  // position: absolute;
+  // top: var(--footer-top-position);
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
-  max-width: $device-max-width;
+  z-index: 9001;
 }
 
 .wrapper_reply {

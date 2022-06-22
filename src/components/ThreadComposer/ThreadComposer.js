@@ -86,7 +86,9 @@ const TweetComposer = ({
         }}
         onFocus={onTextAreaFocus}
         value={tweetText}
-        placeholder={threadIndex < 1 ? "What's happening?" : "Add another Tweet"}
+        placeholder={
+          threadIndex < 1 ? "What's happening?" : "Add another Tweet"
+        }
       />
     </motion.section>
   );
@@ -105,19 +107,22 @@ const ThreadComposer = ({
 
   return (
     <form className={styles.threadComposer} onSubmit={handleSubmit}>
-      {tweetThread.map((tweetText, index) => {
-        return (
-          <TweetComposer
-            key={`tweet-composer-${index}`}
-            tweetText={tweetText}
-            threadIndex={index}
-            onTweetThreadEdit={onTweetThreadEdit}
-            onTweetFocus={onTweetFocus}
-            isActive={activeTweetIndex === index}
-            lastTweet={index === tweetThread.length - 1}
-          />
-        );
-      })}
+      <div className={styles.threadComposerWrapper}>
+        {tweetThread.map((tweetText, index) => {
+          return (
+            <TweetComposer
+              key={`tweet-composer-${index}`}
+              tweetText={tweetText}
+              threadIndex={index}
+              onTweetThreadEdit={onTweetThreadEdit}
+              onTweetFocus={onTweetFocus}
+              isActive={activeTweetIndex === index}
+              lastTweet={index === tweetThread.length - 1}
+            />
+          );
+        })}
+        {/* <h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1><h1>Hello</h1> */}
+      </div>
     </form>
   );
 };

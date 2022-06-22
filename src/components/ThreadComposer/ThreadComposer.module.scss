@@ -1,5 +1,15 @@
 .threadComposer {
-  padding: 64px 16px 60px;
+  padding: 10px 16px 60px;
+  position: fixed;
+  width: 100%;
+  height: calc(100vh - 129px); // - 124px);//100vh;
+  box-sizing: border-box;
+  overflow-y: scroll;
+
+
+  > .threadComposerWrapper {
+    min-height: calc(100vh - 200px); //100vh; //calc(100vh + 1px);
+  }
 }
 
 .avatar {

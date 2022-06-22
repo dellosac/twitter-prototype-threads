@@ -36,11 +36,11 @@ const TweetComposerLayout = ({
       "resize",
       debounce(() => {
 
-        // let root = document.documentElement;
-        // root.style.setProperty(
-        //   "--visual-viewport-height",
-        //   `${window.visualViewport.height}px`
-        // );
+        let root = document.documentElement;
+        root.style.setProperty(
+          "--window-inner-height",
+          `${window.visualViewport.height}px`
+        );
 
         setKeyboardVisible(!isKeyboardVisible);
       })

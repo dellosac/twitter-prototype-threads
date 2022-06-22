@@ -3,9 +3,16 @@ import styles from "./MockiOSFooter.module.scss";
 import stylesProgressCircle from "./MockiOSFooter.progressCircle.scss";
 import StaticItem from "../StaticItem";
 
+import CONFIG from "../../config";
+
 const COUNTDOWN_START = 20;
 
-const MockiOSFooter = ({ activeTweetInThread, onClickAddToThread }) => {
+const MockiOSFooter = ({
+  activeCharacterTriggerCount,
+  activeTriggerUX,
+  activeTweetInThread,
+  onClickAddToThread,
+}) => {
   useEffect(() => {
     let root = document.documentElement;
 
@@ -46,11 +53,21 @@ const MockiOSFooter = ({ activeTweetInThread, onClickAddToThread }) => {
     }
   };
 
+  const characterTrigger =
+    CONFIG.CHARACTER_COUNT_TRIGGERS_MAP[activeCharacterTriggerCount];
+
+  const showToolTip =
+    activeTriggerUX === CONFIG.TRIGGER_UX.Tooltip &&
+    activeTweetInThread.length >= characterTrigger;
+
   return (
     <footer className={styles.footer}>
-      <div className={styles.tooltip}>
-        Want to tell a longer story? Add another Tweet by hitting the plus.
-      </div>
+      {showToolTip && (
+        <div className={styles.tooltip}>
+          Want to tell a longer story? Add another Tweet by hitting the plus.
+        </div>
+      )}
+
       <div className={styles.wrapper_reply}>
         <StaticItem src="./images/footer/globe" className={styles.globe} />
         <div className={styles.reply_copy}>Everyone can reply</div>

@@ -2,7 +2,10 @@ import { useState } from "react";
 import { MockiOSHeader, ThreadComposer, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 
-const TweetComposerLayout = () => {
+const TweetComposerLayout = ({
+  activeCharacterTriggerCount,
+  activeTriggerUX,
+}) => {
   const [tweetThread, setTweetThread] = useState([""]);
   const [activeTweetIndex, setActiveTweetIndex] = useState(0);
 
@@ -15,7 +18,7 @@ const TweetComposerLayout = () => {
 
   const onTweetFocus = (index) => {
     setActiveTweetIndex(index);
-  }
+  };
 
   const onClickAddToThread = () => {
     let clonedTweetThread = [...tweetThread];
@@ -23,7 +26,7 @@ const TweetComposerLayout = () => {
 
     console.log("clonedTweetThread", clonedTweetThread);
     setTweetThread(clonedTweetThread);
-  }
+  };
 
   console.log("active index", activeTweetIndex);
 
@@ -36,7 +39,12 @@ const TweetComposerLayout = () => {
         onTweetFocus={onTweetFocus}
         activeTweetIndex={activeTweetIndex}
       />
-      <MockiOSFooter activeTweetInThread={tweetThread[activeTweetIndex]} onClickAddToThread={onClickAddToThread} />
+      <MockiOSFooter
+        activeCharacterTriggerCount={activeCharacterTriggerCount}
+        activeTriggerUX={activeTriggerUX}
+        activeTweetInThread={tweetThread[activeTweetIndex]}
+        onClickAddToThread={onClickAddToThread}
+      />
     </main>
   );
 };

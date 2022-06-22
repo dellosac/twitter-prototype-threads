@@ -8,25 +8,27 @@ import styles from "./TestPickerPage.module.scss";
 import CONFIG from "../config";
 
 const TestPickerPage = ({
-  activePageLoaderOption,
-  activeLottieOption,
-  onLottieSelectCallback,
-  onPageLoaderSelectCallback,
+  activeCharacterTriggerCount,
+  onCharacterTriggerCountCallback,
+  activeTriggerUX,
+  onTriggerUXCallback
 }) => {
-  const onLottieOptionSelectCallback = (option) => {
-    if (typeof onLottieSelectCallback === "function") {
-      onLottieSelectCallback(option);
+  const onCharacterCountOptionSelectCallback = (option) => {
+    if (typeof onCharacterTriggerCountCallback === "function") {
+      onCharacterTriggerCountCallback(option);
     }
   };
 
-  const onPagerLoaderOptionSelectCallback = (option) => {
-    if (typeof onLottieSelectCallback === "function") {
-      onPageLoaderSelectCallback(option);
+  const onTriggerUXSelectCallback = (option) => {
+    if (typeof onTriggerUXCallback === "function") {
+      onTriggerUXCallback(option);
     }
   };
 
-  const lottieOptions = Object.keys(CONFIG.LOTTIE_OPTIONS);
-  const pageLoaderOptions = Object.keys(CONFIG.PAGE_LOADER_OPTIONS);
+  console.log("activeCharacterTriggerCount", activeCharacterTriggerCount);
+
+  const characterCountOptions = Object.keys(CONFIG.CHARACTER_COUNT_TRIGGERS);
+  const triggerUXOptions = Object.keys(CONFIG.TRIGGER_UX);
 
   return (
     <React.Fragment>
@@ -34,9 +36,9 @@ const TestPickerPage = ({
         <section className={styles.contentContainer}>
           <label className={`title4 ${styles.label}`}>Parameter A</label>
           <TestOptionsList
-            actionOption={activeLottieOption}
-            options={lottieOptions}
-            onOptionSelectCallback={onLottieOptionSelectCallback}
+            actionOption={activeCharacterTriggerCount}
+            options={characterCountOptions}
+            onOptionSelectCallback={onCharacterCountOptionSelectCallback}
           />
         </section>
       </TestPickerTransition>
@@ -44,9 +46,9 @@ const TestPickerPage = ({
         <section className={styles.contentContainer}>
           <label className={`title4 ${styles.label}`}>Parameter B</label>
           <TestOptionsList
-            actionOption={activePageLoaderOption}
-            options={pageLoaderOptions}
-            onOptionSelectCallback={onPagerLoaderOptionSelectCallback}
+            actionOption={activeTriggerUX}
+            options={triggerUXOptions}
+            onOptionSelectCallback={onTriggerUXSelectCallback}
           />
         </section>
       </TestPickerTransition>

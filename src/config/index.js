@@ -1,15 +1,15 @@
-import COMPONENT_ANIMATIONS from "./ComponentAnimations";
-import LOTTIE_OPTIONS from "./LottieOptions";
 import NAV_CONFIG from "./NavConfig";
-import PAGE_LOADER_OPTIONS from "./PageLoaderOptions";
 import StaticIconSettings from "./StaticIconSettings";
+import CHARACTER_COUNT_TRIGGERS from "./CharacterCountTriggers";
+import CHARACTER_COUNT_TRIGGERS_MAP from "./CharacterCountTriggersMap";
+import TRIGGER_UX from "./TriggerUX";
 
 const CONFIG = {
-  LOTTIE_OPTIONS,
-  PAGE_LOADER_OPTIONS,
+  TRIGGER_UX,
   NAV_CONFIG,
-  COMPONENT_ANIMATIONS,
-  StaticIconSettings
+  StaticIconSettings,
+  CHARACTER_COUNT_TRIGGERS_MAP,
+  CHARACTER_COUNT_TRIGGERS
 };
 
 export default CONFIG;

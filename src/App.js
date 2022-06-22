@@ -6,8 +6,24 @@ import { TestPickerPage, LoginPage } from "./pages";
 import { AuthProviderWrapper, useAuth } from "./authprovider";
 
 import { TestPickerLayout, TweetComposerLayout } from "./layouts";
+import CONFIG from "./config";
 
 export default function App() {
+  const [activeCharacterTriggerCount, setActiveCharacterTriggerCount] =
+    React.useState(CONFIG.CHARACTER_COUNT_TRIGGERS.Fast);
+  const [activeTriggerUX, setActiveTriggerUX] = React.useState(
+    CONFIG.TRIGGER_UX.Accelerator
+  );
+
+  // events
+  const onCharacterTriggerCountCallback = (newCount) => {
+    setActiveCharacterTriggerCount(newCount);
+  };
+
+  const onTriggerUXCallback = (newUXSetting) => {
+    setActiveTriggerUX(newUXSetting);
+  };
+
   const location = useLocation();
   const nextPath = location.pathname;
 
@@ -21,10 +37,12 @@ export default function App() {
               path="picker"
               element={
                 <TestPickerPage
-                  activeLottieOption={null}
-                  activePageLoaderOption={null}
-                  onLottieSelectCallback={null}
-                  onPageLoaderSelectCallback={null}
+                  activeCharacterTriggerCount={activeCharacterTriggerCount}
+                  onCharacterTriggerCountCallback={
+                    onCharacterTriggerCountCallback
+                  }
+                  activeTriggerUX={activeTriggerUX}
+                  onTriggerUXCallback={onTriggerUXCallback}
                 />
               }
             />
@@ -34,7 +52,10 @@ export default function App() {
             path="/"
             element={
               <RequireAuth>
-                <TweetComposerLayout />
+                <TweetComposerLayout
+                  activeCharacterTriggerCount={activeCharacterTriggerCount}
+                  activeTriggerUX={activeTriggerUX}
+                />
               </RequireAuth>
             }
           >

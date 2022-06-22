@@ -1,8 +1,14 @@
 import { useState, useRef, useLayoutEffect } from "react";
+import { motion } from "framer-motion";
 import { StaticItem } from "../../components";
 
 import styles from "./ThreadComposer.module.scss";
 const MIN_TEXTAREA_HEIGHT = 52;
+const ANIMATION_CONFIG = {
+  initial: { opacity: 0, translateY: 10 },
+  animate: { opacity: 1, translateY: 0 },
+  exit: { opacity: 0, translateY: 10 },
+};
 
 const TweetComposer = ({
   tweetText,
@@ -53,7 +59,17 @@ const TweetComposer = ({
   }
 
   return (
-    <section className={rootClasses.join(" ")}>
+    <motion.section
+      className={rootClasses.join(" ")}
+      variants={ANIMATION_CONFIG}
+      initial="initial"
+      animate="animate"
+      exit={null}
+      transition={{
+        duration: 0.3,
+        delay: 0,
+      }}
+    >
       <div className={tweetWrapperClasses.join(" ")}>
         <StaticItem
           className={styles.avatar}
@@ -72,7 +88,7 @@ const TweetComposer = ({
         value={tweetText}
         placeholder={"What's happening?"}
       />
-    </section>
+    </motion.section>
   );
 };
 

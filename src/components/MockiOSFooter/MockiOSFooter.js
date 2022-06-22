@@ -18,7 +18,10 @@ const MockiOSFooter = ({
     let root = document.documentElement;
 
     const tweetProgress = activeTweetInThread.length / 280;
-    const circleValue = Math.round(180 * tweetProgress) <= 180 ? Math.round(180 * tweetProgress) : 180;
+    const circleValue =
+      Math.round(180 * tweetProgress) <= 180
+        ? Math.round(180 * tweetProgress)
+        : 180;
     root.style.setProperty(
       "--radial-circle-value",
       `rotate(${circleValue}deg)`
@@ -68,7 +71,10 @@ const MockiOSFooter = ({
 
   const activeTweetInThread = tweetThread[activeTweetIndex];
   const remainingCharacters = (activeTweetInThread.length - 280) * -1;
-  const isAddToThreadActive = activeTweetInThread.length > 0;
+  const isAddToThreadActive =
+    activeTweetInThread.length > 0 &&
+    (tweetThread.length - 1 === activeTweetIndex ||
+      tweetThread[activeTweetIndex + 1].length > 0);
 
   // events
   const onPlusClick = (e) => {

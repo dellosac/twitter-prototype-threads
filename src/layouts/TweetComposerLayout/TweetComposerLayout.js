@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { MockiOSHeader, ThreadComposer, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
+import CONFIG from "../../config";
+
+const DEFAULT_CHARACTER_TRIGGER = 140;
 
 const TweetComposerLayout = ({
   activeCharacterTriggerCount,
@@ -9,10 +12,28 @@ const TweetComposerLayout = ({
   const [tweetThread, setTweetThread] = useState([""]);
   const [activeTweetIndex, setActiveTweetIndex] = useState(0);
 
+  const useAcceleratePrompts =
+    activeTriggerUX === CONFIG.TRIGGER_UX.Accelerator;
+  const characterTrigger =
+    CONFIG.CHARACTER_COUNT_TRIGGERS_MAP[activeCharacterTriggerCount];
+
   // Events
   const onTweetThreadEdit = (tweetIndex, tweetNewValue) => {
     let clonedTweetThread = [...tweetThread];
     clonedTweetThread[tweetIndex] = tweetNewValue;
+
+    if (useAcceleratePrompts) {
+      if (tweetNewValue.length >= characterTrigger && tweetThread.length <= 1) {
+        clonedTweetThread.push("");
+      } else if (
+        tweetNewValue.length >= DEFAULT_CHARACTER_TRIGGER &&
+        tweetThread.length > 1 &&
+        tweetIndex === tweetThread.length - 1
+      ) {
+        clonedTweetThread.push("");
+      }
+    }
+
     setTweetThread(clonedTweetThread);
   };
 

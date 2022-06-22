@@ -18,7 +18,7 @@ const MockiOSFooter = ({
     let root = document.documentElement;
 
     const tweetProgress = activeTweetInThread.length / 280;
-    const circleValue = Math.round(180 * tweetProgress);
+    const circleValue = Math.round(180 * tweetProgress) <= 180 ? Math.round(180 * tweetProgress) : 180;
     root.style.setProperty(
       "--radial-circle-value",
       `rotate(${circleValue}deg)`
@@ -29,15 +29,39 @@ const MockiOSFooter = ({
         "--radial-circle-color",
         "var(--radial-circle-warning-value)"
       );
+      root.style.setProperty(
+        "--radial-circle-font-color",
+        "var(--radial-circle-font-default-value)"
+      );
+      root.style.setProperty(
+        "--radial-circle-default-scale",
+        "var(--radial-circle-warning-scale-value)"
+      );
     } else if (activeTweetInThread.length > 280) {
       root.style.setProperty(
         "--radial-circle-color",
         "var(--radial-circle-error-value)"
       );
+      root.style.setProperty(
+        "--radial-circle-font-color",
+        "var(--radial-circle-error-value)"
+      );
+      root.style.setProperty(
+        "--radial-circle-default-scale",
+        "var(--radial-circle-error-scale-value)"
+      );
     } else {
       root.style.setProperty(
         "--radial-circle-color",
         "var(--radial-circle-default-value)"
+      );
+      root.style.setProperty(
+        "--radial-circle-font-color",
+        "var(--radial-circle-font-default-value)"
+      );
+      root.style.setProperty(
+        "--radial-circle-default-scale",
+        "var(--radial-circle-font-default-value)"
       );
     }
   });

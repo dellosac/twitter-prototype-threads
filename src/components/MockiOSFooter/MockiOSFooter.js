@@ -2,7 +2,22 @@ import styles from "./MockiOSFooter.module.scss";
 import stylesProgressCircle from "./MockiOSFooter.progressCircle.scss";
 import StaticItem from "../StaticItem";
 
+function randomIntFromInterval(min, max) {
+  // min and max included
+  return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
 const MockiOSFooter = () => {
+  const circleOnClick = (e) => {
+    let root = document.documentElement;
+    
+    const circleValue = randomIntFromInterval(0, 180);
+    root.style.setProperty(
+      "--radial-circle-value",
+      `rotate(${circleValue}deg)`
+    );
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles.tooltip}>
@@ -15,7 +30,7 @@ const MockiOSFooter = () => {
       <div className={styles.wrapper_actions}>
         <StaticItem src="./images/footer/Icons" className={styles.icons} />
         <div className={styles.wrapper_circle_plus}>
-          <div className={styles.wrapper_circle}>
+          <div className={styles.wrapper_circle} onClick={circleOnClick}>
             <div className="circle_wrap">
               <div className="circle">
                 <div className="mask full">

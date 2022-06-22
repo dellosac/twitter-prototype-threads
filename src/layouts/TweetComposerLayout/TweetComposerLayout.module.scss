@@ -1,7 +1,7 @@
 $device-max-width: 476px;
 
 .main {
-    max-width: $device-max-width;
+    // max-width: $device-max-width;
     min-height: calc(100vh);
 }
 
@@ -10,9 +10,5 @@ $device-max-width: 476px;
     position: fixed;
     top: 0;
     width: 100%;
-    max-width: $device-max-width;
-}
-
-.contentWrapper {
-
+    // max-width: $device-max-width;
 }

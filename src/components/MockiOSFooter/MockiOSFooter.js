@@ -13,6 +13,7 @@ const MockiOSFooter = ({
   tweetThread,
   activeTweetIndex,
   onClickAddToThread,
+  isKeyboardVisible,
 }) => {
   useEffect(() => {
     let root = document.documentElement;
@@ -94,7 +95,14 @@ const MockiOSFooter = ({
     activeTweetInThread.length >= characterTrigger;
 
   return (
-    <footer className={styles.footer}>
+    <footer
+      className={styles.footer}
+      style={{
+        bottom: isKeyboardVisible
+          ? window.innerHeight - window.visualViewport.height
+          : 0,
+      }}
+    >
       {showToolTip && (
         <div className={styles.tooltip}>
           Want to tell a longer story? Add another Tweet by hitting the plus.

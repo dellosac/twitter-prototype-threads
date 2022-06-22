@@ -1,9 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MockiOSHeader, ThreadComposer, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 import CONFIG from "../../config";
 
 const DEFAULT_CHARACTER_TRIGGER = 140;
+
+function debounce(fn) {
+  let raf;
+
+  return (...args) => {
+    if (raf) {
+      console.log('debounced');
+      return;
+    }
+
+    raf = window.requestAnimationFrame(() => {
+      fn(...args); // run useful code
+      raf = undefined;
+    });
+  };
+}
 
 const TweetComposerLayout = ({
   activeCharacterTriggerCount,
@@ -11,6 +27,25 @@ const TweetComposerLayout = ({
 }) => {
   const [tweetThread, setTweetThread] = useState([""]);
   const [activeTweetIndex, setActiveTweetIndex] = useState(0);
+
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    // toggle isKeyboardVisible on event listener triggered
+    window.visualViewport.addEventListener(
+      "resize",
+      debounce(() => {
+
+        // let root = document.documentElement;
+        // root.style.setProperty(
+        //   "--visual-viewport-height",
+        //   `${window.visualViewport.height}px`
+        // );
+
+        setKeyboardVisible(!isKeyboardVisible);
+      })
+    );
+  }, [isKeyboardVisible]);
 
   const useAcceleratePrompts =
     activeTriggerUX === CONFIG.TRIGGER_UX.Accelerator;
@@ -50,10 +85,15 @@ const TweetComposerLayout = ({
   };
 
   console.log("active index", activeTweetIndex);
+  console.log("isKeyboardVisible", isKeyboardVisible);
 
   return (
     <main className={styles.main}>
-      <MockiOSHeader props={(tweetThread.length > 1 && tweetThread[1].length > 0) ? true : false} />
+      <MockiOSHeader
+        props={
+          tweetThread.length > 1 && tweetThread[1].length > 0 ? true : false
+        }
+      />
       <ThreadComposer
         tweetThread={tweetThread}
         onTweetThreadEdit={onTweetThreadEdit}
@@ -66,6 +106,7 @@ const TweetComposerLayout = ({
         tweetThread={tweetThread}
         activeTweetIndex={activeTweetIndex}
         onClickAddToThread={onClickAddToThread}
+        isKeyboardVisible={isKeyboardVisible}
       />
     </main>
   );

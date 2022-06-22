@@ -5,7 +5,7 @@ import StaticItem from "../StaticItem";
 
 const COUNTDOWN_START = 20;
 
-const MockiOSFooter = ({ activeTweetInThread }) => {
+const MockiOSFooter = ({ activeTweetInThread, onClickAddToThread }) => {
   useEffect(() => {
     let root = document.documentElement;
 
@@ -35,6 +35,16 @@ const MockiOSFooter = ({ activeTweetInThread }) => {
   });
 
   const remainingCharacters = (activeTweetInThread.length - 280) * -1;
+  const isAddToThreadActive = activeTweetInThread.length > 0;
+
+  // events
+  const onPlusClick = (e) => {
+    e.preventDefault();
+    console.log("isAddToThreadActive", isAddToThreadActive);
+    if (isAddToThreadActive) {
+      onClickAddToThread();
+    }
+  };
 
   return (
     <footer className={styles.footer}>
@@ -66,8 +76,13 @@ const MockiOSFooter = ({ activeTweetInThread }) => {
             </div>
           </div>
           <div className={styles.horizontal_line}></div>
-          <div className={styles.wrapper_plus}>
-            <StaticItem src="./images/footer/plus" className={styles.plus} />
+          <div className={styles.wrapper_plus} onClick={onPlusClick}>
+            <StaticItem
+              src="./images/footer/plus"
+              className={`${isAddToThreadActive ? styles.isActive : null} ${
+                styles.plus
+              }`}
+            />
           </div>
         </div>
       </div>

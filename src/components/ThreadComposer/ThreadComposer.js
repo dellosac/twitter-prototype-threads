@@ -9,24 +9,19 @@ const TweetComposer = ({
   threadIndex,
   onTweetThreadEdit,
   onTweetFocus,
+  isActive = false,
   lastTweet = false,
 }) => {
   const tweetTextRef = useRef(null);
-  const [isActive, setIsActive] = useState(true);
   const [tweetHeight, setTweetHeight] = useState(MIN_TEXTAREA_HEIGHT);
-  
+
   // events
   const onTweetChange = (event) =>
     onTweetThreadEdit(threadIndex, event.target.value);
-  
+
   const onTextAreaFocus = (e) => {
     onTweetFocus(threadIndex);
-    setIsActive(true);
-  }
-
-  const onTextAreaBlur = (e) => {
-    setIsActive(false);
-  }
+  };
 
   // effects
   useLayoutEffect(() => {
@@ -44,17 +39,17 @@ const TweetComposer = ({
   let tweetWrapperClasses = [styles.tweetAvatarWrapper];
 
   if (lastTweet) {
-    tweetWrapperClasses.push(styles.lastTweet)
+    tweetWrapperClasses.push(styles.lastTweet);
   }
 
-  if(tweetText.length) {
-    tweetWrapperClasses.push(styles.hasCharacters)
+  if (tweetText.length) {
+    tweetWrapperClasses.push(styles.hasCharacters);
   }
 
   let rootClasses = [styles.tweetComposer];
 
-  if(isActive) {
-    rootClasses.push(styles.isActive)
+  if (isActive) {
+    rootClasses.push(styles.isActive);
   }
 
   return (
@@ -74,7 +69,6 @@ const TweetComposer = ({
           resize: "none",
         }}
         onFocus={onTextAreaFocus}
-        onBlur={onTextAreaBlur}
         value={tweetText}
         placeholder={"What's happening?"}
       />
@@ -82,7 +76,12 @@ const TweetComposer = ({
   );
 };
 
-const ThreadComposer = ({ tweetThread, onTweetThreadEdit, onTweetFocus }) => {
+const ThreadComposer = ({
+  tweetThread,
+  onTweetThreadEdit,
+  onTweetFocus,
+  activeTweetIndex,
+}) => {
   const handleSubmit = (event) => {
     alert("tweet was submitted");
     event.preventDefault();
@@ -98,6 +97,7 @@ const ThreadComposer = ({ tweetThread, onTweetThreadEdit, onTweetFocus }) => {
             threadIndex={index}
             onTweetThreadEdit={onTweetThreadEdit}
             onTweetFocus={onTweetFocus}
+            isActive={activeTweetIndex === index}
             lastTweet={index === tweetThread.length - 1}
           />
         );

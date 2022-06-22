@@ -3,12 +3,11 @@ import { MockiOSHeader, ThreadComposer, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 
 const TweetComposerLayout = () => {
-  const [tweetThread, setTweetThread] = useState(["", ""]);
+  const [tweetThread, setTweetThread] = useState([""]);
   const [activeTweetIndex, setActiveTweetIndex] = useState(0);
 
+  // Events
   const onTweetThreadEdit = (tweetIndex, tweetNewValue) => {
-    console.log("tweetIndex", tweetIndex);
-    console.log("tweetNewValue", tweetNewValue);
     let clonedTweetThread = [...tweetThread];
     clonedTweetThread[tweetIndex] = tweetNewValue;
     setTweetThread(clonedTweetThread);
@@ -16,6 +15,14 @@ const TweetComposerLayout = () => {
 
   const onTweetFocus = (index) => {
     setActiveTweetIndex(index);
+  }
+
+  const onClickAddToThread = () => {
+    let clonedTweetThread = [...tweetThread];
+    clonedTweetThread.splice(activeTweetIndex + 1, 0, "");
+
+    console.log("clonedTweetThread", clonedTweetThread);
+    setTweetThread(clonedTweetThread);
   }
 
   console.log("active index", activeTweetIndex);
@@ -27,8 +34,9 @@ const TweetComposerLayout = () => {
         tweetThread={tweetThread}
         onTweetThreadEdit={onTweetThreadEdit}
         onTweetFocus={onTweetFocus}
+        activeTweetIndex={activeTweetIndex}
       />
-      <MockiOSFooter activeTweetInThread={tweetThread[activeTweetIndex]} />
+      <MockiOSFooter activeTweetInThread={tweetThread[activeTweetIndex]} onClickAddToThread={onClickAddToThread} />
     </main>
   );
 };

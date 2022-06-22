@@ -53,7 +53,7 @@ const TweetComposerLayout = ({
 
   return (
     <main className={styles.main}>
-      <MockiOSHeader />
+      <MockiOSHeader props={(tweetThread.length > 1 && tweetThread[1].length > 0) ? true : false} />
       <ThreadComposer
         tweetThread={tweetThread}
         onTweetThreadEdit={onTweetThreadEdit}

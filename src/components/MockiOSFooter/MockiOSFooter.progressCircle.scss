@@ -1,3 +1,11 @@
+:root {
+  --radial-circle-default-value: #1D9BF0;
+  --radial-circle-warning-value: #FFAD1F;
+  --radial-circle-error-value: #E0245E;
+  --radial-circle-value: rotate(0deg);
+  --radial-circle-color: #1D9BF0;
+}
+
 .circle_wrap {
   margin: 0px -65px;
   width: 150px;
@@ -29,11 +37,12 @@
   text-align: center;
   margin-top: 14px;
   margin-left: 14px;
-  color: #1D9BF0;
+  color: var(--radial-circle-color);
   position: absolute;
   z-index: 100;
   font-weight: 700;
   font-size: 56px;
+  transition: color ease-in-out 200ms;
 }
 
 /* color animation */
@@ -41,7 +50,8 @@
 /* 3rd progress bar */
 .mask .fill {
   clip: rect(0px, 75px, 150px, 0px);
-  background-color: #1D9BF0;
+  background-color: var(--radial-circle-color);
+  transition: background-color ease-in-out 200ms;
 }
 
 .mask.full,
@@ -49,10 +59,6 @@
   // animation: fill ease-in-out 3s;
   transition: transform ease-in-out 200ms;
   transform: var(--radial-circle-value);
-}
-
-:root {
-  --radial-circle-value: rotate(0deg);
 }
 
 // @keyframes fill{

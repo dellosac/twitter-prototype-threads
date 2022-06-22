@@ -8,6 +8,7 @@ const TweetComposer = ({
   tweetText,
   threadIndex,
   onTweetThreadEdit,
+  onTweetFocus,
   lastTweet = false,
 }) => {
   const tweetTextRef = useRef(null);
@@ -19,6 +20,7 @@ const TweetComposer = ({
     onTweetThreadEdit(threadIndex, event.target.value);
   
   const onTextAreaFocus = (e) => {
+    onTweetFocus(threadIndex);
     setIsActive(true);
   }
 
@@ -80,7 +82,7 @@ const TweetComposer = ({
   );
 };
 
-const ThreadComposer = ({ tweetThread, onTweetThreadEdit }) => {
+const ThreadComposer = ({ tweetThread, onTweetThreadEdit, onTweetFocus }) => {
   const handleSubmit = (event) => {
     alert("tweet was submitted");
     event.preventDefault();
@@ -95,6 +97,7 @@ const ThreadComposer = ({ tweetThread, onTweetThreadEdit }) => {
             tweetText={tweetText}
             threadIndex={index}
             onTweetThreadEdit={onTweetThreadEdit}
+            onTweetFocus={onTweetFocus}
             lastTweet={index === tweetThread.length - 1}
           />
         );

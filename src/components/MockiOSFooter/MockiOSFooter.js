@@ -1,22 +1,40 @@
+import { useEffect } from "react";
 import styles from "./MockiOSFooter.module.scss";
 import stylesProgressCircle from "./MockiOSFooter.progressCircle.scss";
 import StaticItem from "../StaticItem";
 
-function randomIntFromInterval(min, max) {
-  // min and max included
-  return Math.floor(Math.random() * (max - min + 1) + min);
-}
+const COUNTDOWN_START = 20;
 
-const MockiOSFooter = () => {
-  const circleOnClick = (e) => {
+const MockiOSFooter = ({ activeTweetInThread }) => {
+  useEffect(() => {
     let root = document.documentElement;
-    
-    const circleValue = randomIntFromInterval(0, 180);
+
+    const tweetProgress = activeTweetInThread.length / 280;
+    const circleValue = Math.round(180 * tweetProgress);
     root.style.setProperty(
       "--radial-circle-value",
       `rotate(${circleValue}deg)`
     );
-  };
+
+    if (activeTweetInThread.length <= 280 && activeTweetInThread.length > 259) {
+      root.style.setProperty(
+        "--radial-circle-color",
+        "var(--radial-circle-warning-value)"
+      );
+    } else if (activeTweetInThread.length > 280) {
+      root.style.setProperty(
+        "--radial-circle-color",
+        "var(--radial-circle-error-value)"
+      );
+    } else {
+      root.style.setProperty(
+        "--radial-circle-color",
+        "var(--radial-circle-default-value)"
+      );
+    }
+  });
+
+  const remainingCharacters = (activeTweetInThread.length - 280) * -1;
 
   return (
     <footer className={styles.footer}>
@@ -30,7 +48,7 @@ const MockiOSFooter = () => {
       <div className={styles.wrapper_actions}>
         <StaticItem src="./images/footer/Icons" className={styles.icons} />
         <div className={styles.wrapper_circle_plus}>
-          <div className={styles.wrapper_circle} onClick={circleOnClick}>
+          <div className={styles.wrapper_circle}>
             <div className="circle_wrap">
               <div className="circle">
                 <div className="mask full">
@@ -39,7 +57,11 @@ const MockiOSFooter = () => {
                 <div className="mask half">
                   <div className="fill"></div>
                 </div>
-                <div className="inside_circle"> -10 </div>
+                <div className="inside_circle">
+                  {remainingCharacters <= COUNTDOWN_START && (
+                    <span>{remainingCharacters}</span>
+                  )}
+                </div>
               </div>
             </div>
           </div>

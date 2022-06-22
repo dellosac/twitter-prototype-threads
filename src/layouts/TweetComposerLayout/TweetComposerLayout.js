@@ -42,7 +42,8 @@ const TweetComposerLayout = ({
       <MockiOSFooter
         activeCharacterTriggerCount={activeCharacterTriggerCount}
         activeTriggerUX={activeTriggerUX}
-        activeTweetInThread={tweetThread[activeTweetIndex]}
+        tweetThread={tweetThread}
+        activeTweetIndex={activeTweetIndex}
         onClickAddToThread={onClickAddToThread}
       />
     </main>

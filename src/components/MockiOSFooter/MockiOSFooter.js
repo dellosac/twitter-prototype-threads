@@ -10,7 +10,8 @@ const COUNTDOWN_START = 20;
 const MockiOSFooter = ({
   activeCharacterTriggerCount,
   activeTriggerUX,
-  activeTweetInThread,
+  tweetThread,
+  activeTweetIndex,
   onClickAddToThread,
 }) => {
   useEffect(() => {
@@ -41,6 +42,7 @@ const MockiOSFooter = ({
     }
   });
 
+  const activeTweetInThread = tweetThread[activeTweetIndex];
   const remainingCharacters = (activeTweetInThread.length - 280) * -1;
   const isAddToThreadActive = activeTweetInThread.length > 0;
 
@@ -57,6 +59,7 @@ const MockiOSFooter = ({
     CONFIG.CHARACTER_COUNT_TRIGGERS_MAP[activeCharacterTriggerCount];
 
   const showToolTip =
+    tweetThread.length <= 1 &&
     activeTriggerUX === CONFIG.TRIGGER_UX.Tooltip &&
     activeTweetInThread.length >= characterTrigger;
 

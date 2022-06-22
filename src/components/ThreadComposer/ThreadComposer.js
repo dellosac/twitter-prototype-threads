@@ -52,6 +52,10 @@ const TweetComposer = ({
     tweetWrapperClasses.push(styles.hasCharacters);
   }
 
+  if (threadIndex > 0) {
+    [styles.avatar].push(styles.isThread);
+  }
+
   let rootClasses = [styles.tweetComposer];
 
   if (isActive) {
@@ -72,7 +76,7 @@ const TweetComposer = ({
     >
       <div className={tweetWrapperClasses.join(" ")}>
         <StaticItem
-          className={styles.avatar}
+          className={threadIndex > 0 ? styles.avatarThreaded : styles.avatar }
           src={"./images/thread-composer/UserAvatar"}
         />
       </div>

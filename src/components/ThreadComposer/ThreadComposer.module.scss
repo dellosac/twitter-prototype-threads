@@ -27,11 +27,15 @@
     background-repeat: none;
   
     &.hasCharacters {
-      background-color: red;
+    //   background-color: red;
     }
   
     &.lastTweet {
       background: none;
+    }
+
+    &:not(.lastTweet) {
+        align-self: stretch;
     }
   }
 

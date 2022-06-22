@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MockiOSHeader, ThreadComposer } from "../../components";
+import { MockiOSHeader, ThreadComposer, MockiOSFooter } from "../../components";
 import styles from "./TweetComposerLayout.module.scss";
 
 const TweetComposerLayout = () => {
@@ -10,8 +10,7 @@ const TweetComposerLayout = () => {
     console.log("tweetNewValue", tweetNewValue);
     let clonedTweetThread = [...tweetThread];
     clonedTweetThread[tweetIndex] = tweetNewValue;
-
-    setTweetThread(clonedTweetThread)
+    setTweetThread(clonedTweetThread);
   };
 
   return (
@@ -21,7 +20,7 @@ const TweetComposerLayout = () => {
         tweetThread={tweetThread}
         onTweetThreadEdit={onTweetThreadEdit}
       />
-      <footer className={styles.footer}>Compose Toolbar</footer>
+      <MockiOSFooter />
     </main>
   );
 };

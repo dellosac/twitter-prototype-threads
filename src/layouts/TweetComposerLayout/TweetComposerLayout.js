@@ -27,6 +27,7 @@ const TweetComposerLayout = ({
 }) => {
   const [tweetThread, setTweetThread] = useState([""]);
   const [activeTweetIndex, setActiveTweetIndex] = useState(0);
+  const [tooltipWasDismissed, setTooltipWasDismissed] = useState(false);
 
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
@@ -72,6 +73,10 @@ const TweetComposerLayout = ({
     setTweetThread(clonedTweetThread);
   };
 
+  const dismissToolTipCallback = () => {
+    setTooltipWasDismissed(true);
+  }
+
   const onTweetFocus = (index) => {
     setActiveTweetIndex(index);
   };
@@ -107,6 +112,8 @@ const TweetComposerLayout = ({
         activeTweetIndex={activeTweetIndex}
         onClickAddToThread={onClickAddToThread}
         isKeyboardVisible={isKeyboardVisible}
+        dismissToolTipCallback={dismissToolTipCallback}
+        tooltipWasDismissed={tooltipWasDismissed}
       />
     </main>
   );

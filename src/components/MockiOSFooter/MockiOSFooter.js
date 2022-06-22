@@ -14,6 +14,8 @@ const MockiOSFooter = ({
   activeTweetIndex,
   onClickAddToThread,
   isKeyboardVisible,
+  dismissToolTipCallback,
+  tooltipWasDismissed,
 }) => {
   useEffect(() => {
     let root = document.documentElement;
@@ -81,8 +83,21 @@ const MockiOSFooter = ({
   const onPlusClick = (e) => {
     e.preventDefault();
     console.log("isAddToThreadActive", isAddToThreadActive);
+
+    if (typeof dismissToolTipCallback === "function") {
+      dismissToolTipCallback();
+    }
+
     if (isAddToThreadActive) {
       onClickAddToThread();
+    }
+  };
+
+  const onTooltipClick = (e) => {
+    e.preventDefault();
+
+    if (typeof dismissToolTipCallback === "function") {
+      dismissToolTipCallback();
     }
   };
 
@@ -90,9 +105,9 @@ const MockiOSFooter = ({
     CONFIG.CHARACTER_COUNT_TRIGGERS_MAP[activeCharacterTriggerCount];
 
   const showToolTip =
-    tweetThread.length <= 1 &&
     activeTriggerUX === CONFIG.TRIGGER_UX.Tooltip &&
-    activeTweetInThread.length >= characterTrigger;
+    activeTweetInThread.length >= characterTrigger &&
+    !tooltipWasDismissed;
 
   return (
     <footer
@@ -104,7 +119,7 @@ const MockiOSFooter = ({
       }}
     >
       {showToolTip && (
-        <div className={styles.tooltip}>
+        <div className={styles.tooltip} onClick={onTooltipClick}>
           Want to tell a longer story? Add another Tweet by hitting the plus.
         </div>
       )}

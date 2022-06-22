@@ -86,7 +86,7 @@ const TweetComposer = ({
         }}
         onFocus={onTextAreaFocus}
         value={tweetText}
-        placeholder={"What's happening?"}
+        placeholder={threadIndex < 1 ? "What's happening?" : "Add another Tweet"}
       />
     </motion.section>
   );

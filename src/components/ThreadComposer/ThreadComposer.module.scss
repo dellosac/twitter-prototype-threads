@@ -5,6 +5,8 @@
 .avatar {
   width: 40px;
   height: auto;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
 }
 
 .tweetComposer {
@@ -40,15 +42,23 @@
   }
 
   .tweetInput {
-    padding: 0 0 16px;
+    padding: 12px 0 20px 0px;
     margin-left: 16px;
     border: none;
     width: calc(100% - 62px);
     resize: vertical;
     height: auto;
+
+    
+    color: #536471;
+    font-style: 17px;
+    font-weight: normal;
+    line-height: 20px;
+    caret-color: #1D9BF0;
   
     &:focus {
       outline: none !important;
+      color: #0F1419;
     }
   }
   

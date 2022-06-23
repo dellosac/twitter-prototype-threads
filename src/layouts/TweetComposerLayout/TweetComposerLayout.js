@@ -89,6 +89,15 @@ const TweetComposerLayout = ({
     setTweetThread(clonedTweetThread);
   };
 
+  const onClickRemoveTweet = () => {
+    let clonedTweetThread = [...tweetThread];
+    clonedTweetThread.splice(activeTweetIndex, 1);
+
+    console.log("clonedTweetThread", clonedTweetThread);
+    setTweetThread(clonedTweetThread);
+    setActiveTweetIndex(0);
+  };
+
   console.log("active index", activeTweetIndex);
   console.log("isKeyboardVisible", isKeyboardVisible);
 
@@ -104,6 +113,7 @@ const TweetComposerLayout = ({
         onTweetThreadEdit={onTweetThreadEdit}
         onTweetFocus={onTweetFocus}
         activeTweetIndex={activeTweetIndex}
+        onClickRemoveTweet={onClickRemoveTweet}
       />
       <MockiOSFooter
         activeCharacterTriggerCount={activeCharacterTriggerCount}

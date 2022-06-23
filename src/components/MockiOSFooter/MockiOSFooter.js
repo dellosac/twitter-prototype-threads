@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { motion } from "framer-motion";
+
 import styles from "./MockiOSFooter.module.scss";
 import stylesProgressCircle from "./MockiOSFooter.progressCircle.scss";
 import StaticItem from "../StaticItem";
@@ -6,6 +8,11 @@ import StaticItem from "../StaticItem";
 import CONFIG from "../../config";
 
 const COUNTDOWN_START = 20;
+const TOOLTIP_ANIMATION_CONFIG = {
+  initial: { opacity: 0, translateY: 10 },
+  animate: { opacity: 1, translateY: 0 },
+  exit: { opacity: 0, translateY: 10 },
+};
 
 const MockiOSFooter = ({
   activeCharacterTriggerCount,
@@ -119,9 +126,20 @@ const MockiOSFooter = ({
       }}
     >
       {showToolTip && (
-        <div className={styles.tooltip} onClick={onTooltipClick}>
+        <motion.div
+          className={styles.tooltip}
+          onClick={onTooltipClick}
+          variants={TOOLTIP_ANIMATION_CONFIG}
+          initial="initial"
+          animate="animate"
+          exit={null}
+          transition={{
+            duration: 0.3,
+            delay: 0,
+          }}
+        >
           Want to tell a longer story? Add another Tweet by hitting the plus.
-        </div>
+        </motion.div>
       )}
 
       <div className={styles.wrapper_reply}>

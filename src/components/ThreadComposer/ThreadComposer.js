@@ -14,14 +14,24 @@ const TweetComposer = ({
   tweetText,
   threadIndex,
   onTweetThreadEdit,
+  onClickRemoveTweet,
   onTweetFocus,
   isActive = false,
   lastTweet = false,
+  onlyTweet = false,
 }) => {
   const tweetTextRef = useRef(null);
   const [tweetHeight, setTweetHeight] = useState(MIN_TEXTAREA_HEIGHT);
 
   // events
+  const onCancelTweetClick = (event) => {
+    event.preventDefault();
+    if (typeof onClickRemoveTweet === "function") {
+      console.log("onClickRemoveTweet", onClickRemoveTweet);
+      onClickRemoveTweet();
+    }
+  }
+
   const onTweetChange = (event) =>
     onTweetThreadEdit(threadIndex, event.target.value);
 
@@ -94,6 +104,16 @@ const TweetComposer = ({
           threadIndex < 1 ? "What's happening?" : "Add another Tweet"
         }
       />
+      <div onClick={onCancelTweetClick} >
+        {
+          !onlyTweet && (
+            <StaticItem
+              className={isActive ? styles.cancel : styles.hideCancel}
+              src={"./images/thread-composer/x"}
+            />
+          )
+        }
+      </div>
     </motion.section>
   );
 };
@@ -103,6 +123,7 @@ const ThreadComposer = ({
   onTweetThreadEdit,
   onTweetFocus,
   activeTweetIndex,
+  onClickRemoveTweet,
 }) => {
   const handleSubmit = (event) => {
     alert("tweet was submitted");
@@ -119,9 +140,11 @@ const ThreadComposer = ({
               tweetText={tweetText}
               threadIndex={index}
               onTweetThreadEdit={onTweetThreadEdit}
+              onClickRemoveTweet={onClickRemoveTweet}
               onTweetFocus={onTweetFocus}
               isActive={activeTweetIndex === index}
               lastTweet={index === tweetThread.length - 1}
+              onlyTweet={tweetThread.length === 1}
             />
           );
         })}

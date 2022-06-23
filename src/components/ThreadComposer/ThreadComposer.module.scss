@@ -81,6 +81,21 @@
       color: #0F1419;
     }
   }
-  
+}
+
+.cancel {
+  transition: opacity 200ms ease-in-out;
+  height: 20px;
+  width: 20px;
+  margin-top: 10px;
+  opacity: .35;
+}
+
+.hideCancel {
+  transition: opacity 200ms ease-in-out;
+  height: 20px;
+  width: 20px;
+  margin-top: 10px;
+  opacity: 0;
 }
 

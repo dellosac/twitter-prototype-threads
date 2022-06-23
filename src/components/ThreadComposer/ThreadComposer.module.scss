@@ -17,26 +17,17 @@
   height: 40px;
   border: 4px solid #ffffff;
   border-radius: 50%;
-  transform: scale(1);
-}
+  transform: scale(0.8);
+  transition: transform 200ms ease-in;
 
-.avatarThreaded {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #ffffff;
-  border-radius: 50%;
-  transform: scale(.8);
+  &.avatarThreaded {
+    transform: scale(1);
+  }
 }
 
 .tweetComposer {
   display: flex;
   align-items: flex-start;
-  opacity: 0.6;
-  transition: opacity 200ms ease-in-out;
-
-  &.isActive {
-    opacity: 1;
-  }
 
   .tweetAvatarWrapper {
     background-image: linear-gradient(
@@ -79,6 +70,18 @@
     &:focus {
       outline: none !important;
       color: #0F1419;
+    }
+  }
+
+  // opacity
+  .tweetAvatarWrapper, .tweetInput {
+    opacity: 0.6;
+    transition: opacity 200ms ease-in-out;
+  }
+
+  &.isActive {
+    .tweetAvatarWrapper, .tweetInput {
+      opacity: 1;
     }
   }
 }

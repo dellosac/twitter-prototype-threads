@@ -5,21 +5,23 @@ import CONFIG from "../../config";
 
 const DEFAULT_CHARACTER_TRIGGER = 140;
 
-function debounce(fn) {
-  let raf;
-
+function debounce(func, timeout = 100) {
+  let timer;
   return (...args) => {
-    if (raf) {
-      console.log('debounced');
-      return;
-    }
-
-    raf = window.requestAnimationFrame(() => {
-      fn(...args); // run useful code
-      raf = undefined;
-    });
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      func.apply(this, args);
+    }, timeout);
   };
 }
+
+const UPDATE_VISUAL_VIEWPORT = () => {
+  let root = document.documentElement;
+  root.style.setProperty(
+    "--window-inner-height",
+    `${window.visualViewport.height}px`
+  );
+};
 
 const TweetComposerLayout = ({
   activeCharacterTriggerCount,
@@ -32,20 +34,17 @@ const TweetComposerLayout = ({
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
   useEffect(() => {
+    window.addEventListener("scroll", (e) => {
+      UPDATE_VISUAL_VIEWPORT();
+
+      setKeyboardVisible(!isKeyboardVisible);
+    });
+
     // toggle isKeyboardVisible on event listener triggered
-    window.visualViewport.addEventListener(
-      "resize",
-      debounce(() => {
-
-        let root = document.documentElement;
-        root.style.setProperty(
-          "--window-inner-height",
-          `${window.visualViewport.height}px`
-        );
-
-        setKeyboardVisible(!isKeyboardVisible);
-      })
-    );
+    window.visualViewport.addEventListener("resize", () => {
+      UPDATE_VISUAL_VIEWPORT();
+      setKeyboardVisible(!isKeyboardVisible);
+    });
   }, [isKeyboardVisible]);
 
   const useAcceleratePrompts =
@@ -55,6 +54,9 @@ const TweetComposerLayout = ({
 
   // Events
   const onTweetThreadEdit = (tweetIndex, tweetNewValue) => {
+    UPDATE_VISUAL_VIEWPORT();
+    setKeyboardVisible(!isKeyboardVisible);
+
     let clonedTweetThread = [...tweetThread];
     clonedTweetThread[tweetIndex] = tweetNewValue;
 
@@ -75,9 +77,11 @@ const TweetComposerLayout = ({
 
   const dismissToolTipCallback = () => {
     setTooltipWasDismissed(true);
-  }
+  };
 
   const onTweetFocus = (index) => {
+    UPDATE_VISUAL_VIEWPORT();
+    setKeyboardVisible(!isKeyboardVisible);
     setActiveTweetIndex(index);
   };
 

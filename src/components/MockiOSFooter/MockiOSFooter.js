@@ -122,7 +122,7 @@ const MockiOSFooter = ({
       style={{
         bottom: isKeyboardVisible
           ? window.innerHeight - window.visualViewport.height
-          : 0,
+          : window.innerHeight - window.visualViewport.height,
       }}
     >
       {showToolTip && (

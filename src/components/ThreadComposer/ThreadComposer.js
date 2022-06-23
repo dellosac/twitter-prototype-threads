@@ -81,6 +81,11 @@ const TweetComposer = ({
           }`}
           src={"./images/thread-composer/UserAvatar"}
         />
+        <div className={styles.threadLine} style={
+          {
+            height: !lastTweet ? `${tweetHeight - 15}px` : "2px"
+          }
+        }></div>
       </div>
       <textarea
         className={styles.tweetInput}

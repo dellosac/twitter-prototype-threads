@@ -39,6 +39,7 @@ const TestPickerPage = ({
             actionOption={activeCharacterTriggerCount}
             options={characterCountOptions}
             onOptionSelectCallback={onCharacterCountOptionSelectCallback}
+            letterMasks={['a', 'b', 'c']}
           />
         </section>
       </TestPickerTransition>
@@ -49,6 +50,7 @@ const TestPickerPage = ({
             actionOption={activeTriggerUX}
             options={triggerUXOptions}
             onOptionSelectCallback={onTriggerUXSelectCallback}
+            letterMasks={['y', 'z']}
           />
         </section>
       </TestPickerTransition>
